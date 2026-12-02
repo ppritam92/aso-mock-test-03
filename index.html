@@ -6,7 +6,7 @@
   <title>ASO CBT Practice Test — Odisha Geography</title>
   <style>
     /* =========================================================================
-       DESIGN TOKENS & RESET (Zero external dependencies for 100% compatibility)
+       DESIGN TOKENS & RESET
        ========================================================================= */
     :root {
       --navy-900: #0b1f3a;
@@ -20,11 +20,12 @@
       --slate-100: #f1f5f9;
       --slate-200: #e2e8f0;
       --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
       --slate-500: #64748b;
       --slate-700: #334155;
       --slate-900: #0f172a;
 
-      /* CBT Status Colors (TCS iON / OPSC Standard) */
+      /* CBT Status Colors */
       --status-answered: #16a34a;
       --status-not-answered: #dc2626;
       --status-marked: #7c3aed;
@@ -43,7 +44,7 @@
       --radius-lg: 14px;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
       --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.1);
-      --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.16);
+      --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.18);
     }
 
     *, *::before, *::after {
@@ -82,7 +83,33 @@
     }
 
     /* =========================================================================
-       SHARED PORTAL HEADER (Login & Instructions)
+       TOAST NOTIFICATION
+       ========================================================================= */
+    .toast-banner {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--navy-900);
+      color: var(--white);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================================
+       SHARED PORTAL HEADER
        ========================================================================= */
     .portal-header {
       background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
@@ -92,7 +119,7 @@
     }
 
     .portal-header-inner {
-      max-width: 1100px;
+      max-width: 1140px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -145,10 +172,10 @@
     }
 
     /* =========================================================================
-       SCREEN 1: LOGIN SCREEN
+       SCREEN 1: LOGIN SCREEN (STUDENT & ADMIN TABS)
        ========================================================================= */
     .login-container {
-      max-width: 1000px;
+      max-width: 1020px;
       margin: 32px auto;
       padding: 0 16px 40px;
       display: grid;
@@ -172,7 +199,7 @@
     }
 
     .card-header h2 {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--navy-900);
       font-weight: 700;
     }
@@ -187,21 +214,50 @@
       padding: 24px;
     }
 
+    /* Login Tabs */
+    .login-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--slate-100);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .login-tab-btn {
+      padding: 14px 16px;
+      background: transparent;
+      color: var(--slate-500);
+      font-weight: 700;
+      font-size: 0.92rem;
+      border-bottom: 3px solid transparent;
+    }
+
+    .login-tab-btn.active {
+      background: var(--white);
+      color: var(--navy-900);
+      border-bottom-color: var(--navy-800);
+    }
+
     .form-group {
       margin-bottom: 18px;
     }
 
     .form-group label {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--slate-700);
       margin-bottom: 6px;
     }
 
-    .form-input {
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-input, .form-select {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 14px;
       font-size: 0.95rem;
       border: 1.5px solid var(--slate-300);
       border-radius: var(--radius-sm);
@@ -210,10 +266,30 @@
       transition: border-color 0.15s, box-shadow 0.15s;
     }
 
-    .form-input:focus {
+    .input-wrap .form-input {
+      padding-right: 46px;
+    }
+
+    .form-input:focus, .form-select:focus {
       outline: none;
       border-color: var(--navy-700);
       box-shadow: 0 0 0 3px rgba(27, 64, 121, 0.15);
+    }
+
+    .eye-toggle-btn {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      color: var(--slate-500);
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .eye-toggle-btn:hover {
+      color: var(--navy-800);
+      background: var(--slate-100);
     }
 
     .btn-primary {
@@ -221,7 +297,7 @@
       padding: 13px 20px;
       background: var(--navy-800);
       color: var(--white);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 600;
       border-radius: var(--radius-sm);
     }
@@ -241,49 +317,21 @@
       margin-bottom: 16px;
     }
 
-    /* Subtle collapsible Demo Login box */
-    .demo-details {
-      margin-top: 20px;
+    .hint-box {
+      margin-top: 16px;
+      background: var(--slate-50);
       border: 1px dashed var(--slate-300);
       border-radius: var(--radius-sm);
-      background: var(--slate-50);
       padding: 10px 14px;
-      font-size: 0.84rem;
-    }
-
-    .demo-details summary {
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--navy-700);
-      user-select: none;
-    }
-
-    .demo-content {
-      margin-top: 10px;
+      font-size: 0.82rem;
       color: var(--slate-700);
-      line-height: 1.6;
-    }
-
-    .demo-fill-btn {
-      margin-top: 8px;
-      padding: 6px 12px;
-      background: var(--navy-100);
-      color: var(--navy-800);
-      font-weight: 600;
-      font-size: 0.8rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid #c5d6ed;
-    }
-
-    .demo-fill-btn:hover {
-      background: #d7e4f5;
     }
 
     /* Paid Test Info Card */
     .payment-steps {
       list-style: none;
       counter-reset: step;
-      margin: 14px 0 18px;
+      margin: 12px 0 18px;
     }
 
     .payment-steps li {
@@ -351,11 +399,269 @@
       font-weight: 700;
       padding: 2px 10px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     /* =========================================================================
-       SCREEN 2: INSTRUCTIONS SCREEN
+       SCREEN 2: ADMIN DASHBOARD
+       ========================================================================= */
+    .admin-topbar {
+      background: var(--navy-900);
+      color: var(--white);
+      padding: 14px 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .admin-topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .sync-badge.cloud {
+      background: rgba(22, 163, 74, 0.22);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #bbf7d0;
+    }
+
+    .sync-badge.local {
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(252, 211, 77, 0.45);
+      color: #fde68a;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .admin-container {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+
+    .admin-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .admin-stat-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-stat-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .admin-stat-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-top: 4px;
+    }
+
+    .admin-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      min-width: 220px;
+      max-width: 360px;
+    }
+
+    .admin-toolbar-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-add-student {
+      background: var(--navy-800);
+      color: var(--white);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .btn-add-student:hover { background: var(--navy-900); }
+
+    .btn-export-gh {
+      background: #0f766e;
+      color: var(--white);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .btn-export-gh:hover { background: #115e59; }
+
+    .gh-note {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: #115e59;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      margin-bottom: 16px;
+    }
+
+    .table-wrap {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+    }
+
+    table.students-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    .students-table th {
+      background: var(--navy-50);
+      color: var(--navy-900);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .students-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--slate-100);
+      font-size: 0.9rem;
+      color: var(--slate-700);
+      vertical-align: middle;
+    }
+
+    .students-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .student-name-cell {
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .student-contact-sub {
+      font-size: 0.78rem;
+      color: var(--slate-500);
+      font-weight: 400;
+    }
+
+    .pwd-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+    }
+
+    .pwd-eye-btn {
+      background: var(--slate-100);
+      color: var(--slate-700);
+      padding: 3px 7px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .pwd-eye-btn:hover { background: var(--slate-200); }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .status-pill.active {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-pill.inactive {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-tbl {
+      padding: 6px 10px;
+      border-radius: 5px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--slate-700);
+    }
+
+    .btn-tbl:hover { background: var(--slate-100); }
+
+    .btn-tbl.copy {
+      background: var(--navy-50);
+      border-color: #c5d6ed;
+      color: var(--navy-800);
+    }
+    .btn-tbl.copy:hover { background: var(--navy-100); }
+
+    .btn-tbl.delete {
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+    .btn-tbl.delete:hover { background: var(--danger-bg); }
+
+    /* =========================================================================
+       SCREEN 3: INSTRUCTIONS SCREEN
        ========================================================================= */
     .instructions-container {
       max-width: 900px;
@@ -376,9 +682,7 @@
       margin-bottom: 20px;
     }
 
-    .student-meta strong {
-      color: var(--navy-900);
-    }
+    .student-meta strong { color: var(--navy-900); }
 
     .btn-outline-sm {
       padding: 7px 14px;
@@ -390,9 +694,7 @@
       font-weight: 600;
     }
 
-    .btn-outline-sm:hover {
-      background: var(--slate-100);
-    }
+    .btn-outline-sm:hover { background: var(--slate-100); }
 
     .exam-specs-grid {
       display: grid;
@@ -431,9 +733,7 @@
       font-size: 0.93rem;
     }
 
-    .inst-list li {
-      margin-bottom: 8px;
-    }
+    .inst-list li { margin-bottom: 8px; }
 
     .legend-grid {
       display: grid;
@@ -518,7 +818,7 @@
     }
 
     /* =========================================================================
-       SCREEN 3: CBT EXAM INTERFACE (TCS iON / OPSC STYLE)
+       SCREEN 4: CBT EXAM INTERFACE
        ========================================================================= */
     .cbt-topbar {
       position: sticky;
@@ -535,20 +835,9 @@
       flex-wrap: wrap;
     }
 
-    .cbt-title-wrap {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .cbt-exam-name {
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .cbt-student-id {
-      font-size: 0.78rem;
-      color: #cbd5e1;
-    }
+    .cbt-title-wrap { display: flex; flex-direction: column; }
+    .cbt-exam-name { font-size: 1rem; font-weight: 700; }
+    .cbt-student-id { font-size: 0.78rem; color: #cbd5e1; }
 
     .cbt-topbar-right {
       display: flex;
@@ -590,9 +879,7 @@
       font-weight: 700;
     }
 
-    .btn-submit-top:hover {
-      background: #15803d;
-    }
+    .btn-submit-top:hover { background: #15803d; }
 
     .cbt-workspace {
       max-width: 1280px;
@@ -645,10 +932,7 @@
     .mark-pos { color: var(--success); }
     .mark-neg { color: var(--danger); }
 
-    .q-body {
-      padding: 24px 22px;
-      flex: 1;
-    }
+    .q-body { padding: 24px 22px; flex: 1; }
 
     .q-text {
       font-size: 1.08rem;
@@ -755,16 +1039,10 @@
     }
     .btn-clear:hover { background: var(--danger-bg); }
 
-    .btn-review {
-      background: var(--status-marked);
-      color: var(--white);
-    }
+    .btn-review { background: var(--status-marked); color: var(--white); }
     .btn-review:hover { background: #6d28d9; }
 
-    .btn-save-next {
-      background: var(--navy-800);
-      color: var(--white);
-    }
+    .btn-save-next { background: var(--navy-800); color: var(--white); }
     .btn-save-next:hover { background: var(--navy-900); }
 
     /* Right Sidebar: Question Palette */
@@ -785,9 +1063,7 @@
       font-size: 0.95rem;
     }
 
-    .palette-body {
-      padding: 16px 18px;
-    }
+    .palette-body { padding: 16px 18px; }
 
     .palette-grid {
       display: grid;
@@ -817,29 +1093,10 @@
       color: var(--status-not-visited-text);
       border: 1px solid var(--slate-300);
     }
-
-    .palette-btn.st-not-answered {
-      background: var(--status-not-answered);
-      color: var(--white);
-    }
-
-    .palette-btn.st-answered {
-      background: var(--status-answered);
-      color: var(--white);
-    }
-
-    .palette-btn.st-marked {
-      background: var(--status-marked);
-      color: var(--white);
-      border-radius: 50%;
-    }
-
-    .palette-btn.st-marked-answered {
-      background: var(--status-marked);
-      color: var(--white);
-      border-radius: 50%;
-    }
-
+    .palette-btn.st-not-answered { background: var(--status-not-answered); color: var(--white); }
+    .palette-btn.st-answered { background: var(--status-answered); color: var(--white); }
+    .palette-btn.st-marked { background: var(--status-marked); color: var(--white); border-radius: 50%; }
+    .palette-btn.st-marked-answered { background: var(--status-marked); color: var(--white); border-radius: 50%; }
     .palette-btn.st-marked-answered::after {
       content: "";
       position: absolute;
@@ -862,20 +1119,11 @@
       color: var(--slate-700);
     }
 
-    .summary-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .summary-item .status-dot {
-      width: 22px;
-      height: 22px;
-      font-size: 0.72rem;
-    }
+    .summary-item { display: flex; align-items: center; gap: 8px; }
+    .summary-item .status-dot { width: 22px; height: 22px; font-size: 0.72rem; }
 
     /* =========================================================================
-       SUBMIT CONFIRMATION MODAL
+       MODALS (CUSTOM, NO WINDOW.ALERT/CONFIRM)
        ========================================================================= */
     .modal-overlay {
       position: fixed;
@@ -891,10 +1139,13 @@
     .modal-card {
       background: var(--white);
       border-radius: var(--radius-lg);
-      max-width: 440px;
+      max-width: 480px;
       width: 100%;
       box-shadow: var(--shadow-lg);
       overflow: hidden;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
     }
 
     .modal-header {
@@ -902,16 +1153,20 @@
       color: var(--white);
       padding: 16px 20px;
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .modal-body {
       padding: 20px;
+      overflow-y: auto;
     }
 
     .modal-stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
       margin: 16px 0;
     }
@@ -920,21 +1175,12 @@
       background: var(--slate-50);
       border: 1px solid var(--slate-200);
       border-radius: var(--radius-sm);
-      padding: 12px 8px;
+      padding: 10px 8px;
       text-align: center;
     }
 
-    .modal-stat-num {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--navy-900);
-    }
-
-    .modal-stat-lbl {
-      font-size: 0.76rem;
-      color: var(--slate-500);
-      font-weight: 600;
-    }
+    .modal-stat-num { font-size: 1.25rem; font-weight: 800; color: var(--navy-900); }
+    .modal-stat-lbl { font-size: 0.76rem; color: var(--slate-500); font-weight: 600; }
 
     .modal-footer {
       padding: 14px 20px;
@@ -945,8 +1191,26 @@
       gap: 10px;
     }
 
+    .pwd-gen-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-gen-pwd {
+      background: var(--navy-100);
+      color: var(--navy-800);
+      border: 1px solid #c5d6ed;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .btn-gen-pwd:hover { background: #d7e4f5; }
+
     /* =========================================================================
-       SCREEN 4: RESULT & DETAILED SOLUTION SCREEN
+       SCREEN 5: RESULT & DETAILED SOLUTION SCREEN
        ========================================================================= */
     .result-container {
       max-width: 960px;
@@ -968,23 +1232,10 @@
       box-shadow: var(--shadow-md);
     }
 
-    .score-main-num {
-      font-size: 2.6rem;
-      font-weight: 800;
-      line-height: 1.1;
-    }
+    .score-main-num { font-size: 2.6rem; font-weight: 800; line-height: 1.1; }
+    .score-main-sub { font-size: 0.92rem; color: #cbd5e1; margin-top: 4px; }
 
-    .score-main-sub {
-      font-size: 0.92rem;
-      color: #cbd5e1;
-      margin-top: 4px;
-    }
-
-    .result-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .result-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .btn-print {
       background: var(--white);
@@ -994,7 +1245,6 @@
       font-weight: 700;
       font-size: 0.88rem;
     }
-
     .btn-print:hover { background: var(--slate-100); }
 
     .btn-logout-white {
@@ -1006,7 +1256,6 @@
       font-weight: 600;
       font-size: 0.88rem;
     }
-
     .btn-logout-white:hover { background: rgba(255, 255, 255, 0.25); }
 
     .metrics-grid {
@@ -1025,22 +1274,11 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .metric-val {
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--navy-900);
-    }
-
+    .metric-val { font-size: 1.4rem; font-weight: 800; color: var(--navy-900); }
     .metric-val.c-green { color: var(--success); }
     .metric-val.c-red { color: var(--danger); }
     .metric-val.c-gray { color: var(--slate-500); }
-
-    .metric-lbl {
-      font-size: 0.78rem;
-      color: var(--slate-500);
-      font-weight: 600;
-      margin-top: 4px;
-    }
+    .metric-lbl { font-size: 0.78rem; color: var(--slate-500); font-weight: 600; margin-top: 4px; }
 
     .review-heading {
       font-size: 1.15rem;
@@ -1068,11 +1306,7 @@
       flex-wrap: wrap;
     }
 
-    .review-qnum {
-      font-weight: 700;
-      color: var(--navy-800);
-      font-size: 0.92rem;
-    }
+    .review-qnum { font-weight: 700; color: var(--navy-800); font-size: 0.92rem; }
 
     .marks-pill {
       padding: 3px 10px;
@@ -1080,17 +1314,11 @@
       font-size: 0.8rem;
       font-weight: 700;
     }
-
     .marks-pill.correct { background: #dcfce7; color: #166534; }
     .marks-pill.wrong { background: #fee2e2; color: #991b1b; }
     .marks-pill.unattempted { background: var(--slate-100); color: var(--slate-700); }
 
-    .review-qtext {
-      font-weight: 600;
-      color: var(--slate-900);
-      margin-bottom: 12px;
-      font-size: 0.98rem;
-    }
+    .review-qtext { font-weight: 600; color: var(--slate-900); margin-bottom: 12px; font-size: 0.98rem; }
 
     .review-answers {
       display: flex;
@@ -1113,80 +1341,45 @@
        RESPONSIVE BREAKPOINTS
        ========================================================================= */
     @media (max-width: 860px) {
-      .login-container {
-        grid-template-columns: 1fr;
-      }
-      .cbt-workspace {
-        grid-template-columns: 1fr;
-      }
-      .exam-specs-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .metrics-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .login-container { grid-template-columns: 1fr; }
+      .cbt-workspace { grid-template-columns: 1fr; }
+      .exam-specs-grid { grid-template-columns: repeat(2, 1fr); }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .admin-stats-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 520px) {
-      .portal-header {
-        padding: 14px 16px;
-      }
-      .cbt-topbar {
-        padding: 10px 14px;
-      }
-      .q-body {
-        padding: 18px 16px;
-      }
-      .q-footer {
-        padding: 14px 16px;
-      }
-      .q-footer-left, .q-footer-right {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .btn-cbt {
-        flex: 1;
-        text-align: center;
-        padding: 10px 10px;
-        font-size: 0.82rem;
-      }
-      .score-main-num {
-        font-size: 2rem;
-      }
+      .portal-header { padding: 14px 16px; }
+      .cbt-topbar { padding: 10px 14px; }
+      .q-body { padding: 18px 16px; }
+      .q-footer { padding: 14px 16px; }
+      .q-footer-left, .q-footer-right { width: 100%; justify-content: space-between; }
+      .btn-cbt { flex: 1; text-align: center; padding: 10px 10px; font-size: 0.82rem; }
+      .score-main-num { font-size: 2rem; }
+      .toast-banner { left: 16px; right: 16px; bottom: 16px; }
     }
 
     /* =========================================================================
-       PRINT STYLES (Clean Scorecard Printing)
+       PRINT STYLES
        ========================================================================= */
     @media print {
-      body {
-        background: #ffffff;
-      }
-      .portal-header, .result-actions, .no-print {
-        display: none !important;
-      }
-      .result-container {
-        margin: 0;
-        padding: 0;
-        max-width: 100%;
-      }
+      body { background: #ffffff; }
+      .portal-header, .result-actions, .no-print { display: none !important; }
+      .result-container { margin: 0; padding: 0; max-width: 100%; }
       .score-hero {
         background: #0b1f3a !important;
         color: #ffffff !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      .review-card {
-        box-shadow: none;
-        border: 1px solid #cbd5e1;
-      }
+      .review-card { box-shadow: none; border: 1px solid #cbd5e1; }
     }
   </style>
 </head>
 <body>
 
   <!-- =========================================================================
-       SHARED HEADER (Shown on Login, Instructions, and Result Screens)
+       SHARED PORTAL HEADER (Login, Instructions, Result)
        ========================================================================= -->
   <header id="portalHeader" class="portal-header">
     <div class="portal-header-inner">
@@ -1202,24 +1395,30 @@
   </header>
 
   <!-- =========================================================================
-       SCREEN 1: LOGIN SCREEN
+       SCREEN 1: LOGIN SCREEN (STUDENT & ADMIN TABS)
        ========================================================================= -->
   <main id="screenLogin" class="login-container">
-    <!-- Left Card: Candidate Login Form -->
+    <!-- Left Card: Login Tabs & Forms -->
     <section class="card">
-      <div class="card-header">
-        <h2>Candidate Login</h2>
-        <p>Enter the Username and Password provided to you after registration.</p>
+      <div class="login-tabs" role="tablist">
+        <button type="button" id="tabStudentBtn" class="login-tab-btn active" role="tab" aria-selected="true">
+          Student Login
+        </button>
+        <button type="button" id="tabAdminBtn" class="login-tab-btn" role="tab" aria-selected="false">
+          Admin Login
+        </button>
       </div>
-      <div class="card-body">
-        <div id="loginError" class="error-banner hidden" role="alert"></div>
 
-        <form id="loginForm" autocomplete="off">
+      <!-- Student Login Panel -->
+      <div id="panelStudentLogin" class="card-body">
+        <div id="studentLoginError" class="error-banner hidden" role="alert"></div>
+
+        <form id="studentLoginForm" autocomplete="off">
           <div class="form-group">
-            <label for="usernameInput">Username / Candidate ID</label>
+            <label for="studentUsernameInput">Student Username / Candidate ID</label>
             <input
               type="text"
-              id="usernameInput"
+              id="studentUsernameInput"
               class="form-input"
               placeholder="e.g., aso001"
               required
@@ -1227,31 +1426,64 @@
           </div>
 
           <div class="form-group">
-            <label for="passwordInput">Password</label>
-            <input
-              type="password"
-              id="passwordInput"
-              class="form-input"
-              placeholder="Enter your password"
-              required
-            />
+            <label for="studentPasswordInput">Password</label>
+            <div class="input-wrap">
+              <input
+                type="password"
+                id="studentPasswordInput"
+                class="form-input"
+                placeholder="Enter your password"
+                required
+              />
+              <button type="button" class="eye-toggle-btn" data-target="studentPasswordInput">Show</button>
+            </div>
           </div>
 
           <button type="submit" class="btn-primary">Sign In to Exam Portal</button>
         </form>
+      </div>
 
-        <!-- ADMIN NOTE: You can delete this entire <details> block before publishing to students -->
-        <details class="demo-details">
-          <summary>Demo Login (For Testing Only)</summary>
-          <div class="demo-content">
-            <div><strong>Username:</strong> <code>demo</code> &nbsp;|&nbsp; <strong>Password:</strong> <code>demo123</code></div>
-            <button type="button" id="fillDemoBtn" class="demo-fill-btn">Auto-Fill Demo Credentials</button>
+      <!-- Admin Login Panel -->
+      <div id="panelAdminLogin" class="card-body hidden">
+        <div id="adminLoginError" class="error-banner hidden" role="alert"></div>
+
+        <form id="adminLoginForm" autocomplete="off">
+          <div class="form-group">
+            <label for="adminUsernameInput">Admin Username</label>
+            <input
+              type="text"
+              id="adminUsernameInput"
+              class="form-input"
+              placeholder="Enter admin username"
+              required
+            />
           </div>
-        </details>
+
+          <div class="form-group">
+            <label for="adminPasswordInput">Admin Password</label>
+            <div class="input-wrap">
+              <input
+                type="password"
+                id="adminPasswordInput"
+                class="form-input"
+                placeholder="Enter admin password"
+                required
+              />
+              <button type="button" class="eye-toggle-btn" data-target="adminPasswordInput">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Sign In to Admin Dashboard</button>
+        </form>
+
+        <div class="hint-box">
+          <strong>Default Admin Credentials:</strong> Username <code>admin</code> &nbsp;|&nbsp; Password <code>admin123</code><br />
+          <span style="color: var(--slate-500);">Change <code>ADMIN_CREDENTIALS</code> at the top of the script before sharing publicly.</span>
+        </div>
       </div>
     </section>
 
-    <!-- Right Card: How to Get Login Credentials (Paid Test) -->
+    <!-- Right Card: How to Get Login Credentials -->
     <aside class="card">
       <div class="card-header">
         <h2>How to Get Login Credentials</h2>
@@ -1265,7 +1497,6 @@
           <li>Receive your personal <strong>Username &amp; Password</strong> within minutes to attend the test on any device.</li>
         </ol>
 
-        <!-- ADMIN NOTE: Update Fee, UPI ID, and WhatsApp Number below -->
         <div class="payment-box">
           <div class="payment-row">
             <span class="payment-label">Test Fee</span>
@@ -1285,7 +1516,159 @@
   </main>
 
   <!-- =========================================================================
-       SCREEN 2: INSTRUCTIONS SCREEN
+       SCREEN 2: ADMIN DASHBOARD
+       ========================================================================= -->
+  <section id="screenAdmin" class="hidden">
+    <header class="admin-topbar">
+      <div class="admin-topbar-inner">
+        <div class="brand-group">
+          <div class="brand-emblem">ADM</div>
+          <div>
+            <div class="brand-title">ASO CBT Admin Portal</div>
+            <div class="brand-subtitle">Manage Paid Students &amp; Login Credentials</div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <span id="storageBadge" class="sync-badge local">
+            <span class="sync-dot"></span>
+            <span id="storageBadgeText">Local Mode</span>
+          </span>
+          <button type="button" id="adminLogoutBtn" class="btn-logout-white">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-container">
+      <!-- Summary Stats -->
+      <div class="admin-stats-grid">
+        <div class="admin-stat-card">
+          <div>
+            <div class="admin-stat-label">Total Students</div>
+            <div id="statTotalStudents" class="admin-stat-num">0</div>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div>
+            <div class="admin-stat-label">Active Students</div>
+            <div id="statActiveStudents" class="admin-stat-num" style="color: var(--success);">0</div>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div>
+            <div class="admin-stat-label">Inactive / Blocked</div>
+            <div id="statInactiveStudents" class="admin-stat-num" style="color: var(--danger);">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="admin-toolbar">
+        <div class="search-input-wrap">
+          <input
+            type="text"
+            id="studentSearchInput"
+            class="form-input"
+            placeholder="Search by student name or username..."
+          />
+        </div>
+        <div class="admin-toolbar-actions">
+          <button type="button" id="openAddStudentBtn" class="btn-add-student">+ Add New Student</button>
+          <button type="button" id="exportGithubBtn" class="btn-export-gh">Export / Publish for GitHub Pages</button>
+        </div>
+      </div>
+
+      <div class="gh-note">
+        <strong>GitHub Pages Hosting Tip:</strong> If you are hosting on GitHub Pages without connecting Firebase, click
+        <strong>"Export / Publish for GitHub Pages"</strong> after adding or editing students. It downloads an updated
+        <code>index.html</code> with your latest student list baked in—simply upload &amp; replace <code>index.html</code> in your GitHub repository to update all students globally.
+      </div>
+
+      <!-- Students Table -->
+      <div class="table-wrap">
+        <table class="students-table">
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Username</th>
+              <th>Password</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add / Edit Student Modal -->
+  <div id="studentFormModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span id="studentModalTitle">Add New Student</span>
+      </div>
+      <form id="studentForm" autocomplete="off">
+        <div class="modal-body">
+          <div id="studentFormError" class="error-banner hidden" role="alert"></div>
+          <input type="hidden" id="editStudentId" />
+
+          <div class="form-group">
+            <label for="fFullName">Full Name *</label>
+            <input type="text" id="fFullName" class="form-input" placeholder="e.g., Rahul Das" required />
+          </div>
+
+          <div class="form-group">
+            <label for="fUsername">Username (Unique) *</label>
+            <input type="text" id="fUsername" class="form-input" placeholder="e.g., aso003" required />
+          </div>
+
+          <div class="form-group">
+            <label for="fPassword">Password *</label>
+            <div class="pwd-gen-row">
+              <input type="text" id="fPassword" class="form-input" placeholder="Enter or generate password" required />
+              <button type="button" id="genPwdBtn" class="btn-gen-pwd">Generate Strong</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="fContact">Phone / Email (Optional)</label>
+            <input type="text" id="fContact" class="form-input" placeholder="e.g., 9876543210 or email@example.com" />
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="fStatus">Account Status</label>
+            <select id="fStatus" class="form-select">
+              <option value="Active">Active (Can Attend Test)</option>
+              <option value="Inactive">Inactive / Blocked</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cancelStudentFormBtn" class="btn-outline-sm">Cancel</button>
+          <button type="submit" id="saveStudentBtn" class="btn-add-student">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Student Confirmation Modal -->
+  <div id="deleteStudentModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card">
+      <div id="deleteModalTitle" class="modal-header" style="background: var(--danger);">Confirm Delete Student</div>
+      <div class="modal-body">
+        <p style="font-size: 0.94rem; color: var(--slate-700);">
+          Are you sure you want to permanently delete <strong id="deleteTargetName">this student</strong>? They will no longer be able to log in.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="cancelDeleteBtn" class="btn-outline-sm">Cancel</button>
+        <button type="button" id="confirmDeleteBtn" class="btn-submit-top" style="background: var(--danger);">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SCREEN 3: STUDENT INSTRUCTIONS SCREEN
        ========================================================================= -->
   <main id="screenInstructions" class="instructions-container hidden">
     <section class="card">
@@ -1330,26 +1713,11 @@
         </ul>
 
         <div class="legend-grid">
-          <div class="legend-item">
-            <span class="status-dot dot-answered">1</span>
-            <span>Answered</span>
-          </div>
-          <div class="legend-item">
-            <span class="status-dot dot-not-answered">2</span>
-            <span>Not Answered</span>
-          </div>
-          <div class="legend-item">
-            <span class="status-dot dot-marked">3</span>
-            <span>Marked for Review</span>
-          </div>
-          <div class="legend-item">
-            <span class="status-dot dot-marked-answered">4</span>
-            <span>Answered &amp; Marked for Review</span>
-          </div>
-          <div class="legend-item">
-            <span class="status-dot dot-not-visited">5</span>
-            <span>Not Visited</span>
-          </div>
+          <div class="legend-item"><span class="status-dot dot-answered">1</span><span>Answered</span></div>
+          <div class="legend-item"><span class="status-dot dot-not-answered">2</span><span>Not Answered</span></div>
+          <div class="legend-item"><span class="status-dot dot-marked">3</span><span>Marked for Review</span></div>
+          <div class="legend-item"><span class="status-dot dot-marked-answered">4</span><span>Answered &amp; Marked for Review</span></div>
+          <div class="legend-item"><span class="status-dot dot-not-visited">5</span><span>Not Visited</span></div>
         </div>
 
         <label class="declaration-box" for="agreeCheckbox">
@@ -1357,18 +1725,15 @@
           <span>I have read and understood all the instructions and marking scheme (+1.00 / -0.25). I am ready to begin the test.</span>
         </label>
 
-        <button type="button" id="startTestBtn" class="btn-primary" disabled>
-          Start Test Now
-        </button>
+        <button type="button" id="startTestBtn" class="btn-primary" disabled>Start Test Now</button>
       </div>
     </section>
   </main>
 
   <!-- =========================================================================
-       SCREEN 3: AUTHENTIC CBT EXAM INTERFACE
+       SCREEN 4: AUTHENTIC CBT EXAM INTERFACE
        ========================================================================= -->
   <section id="screenExam" class="hidden">
-    <!-- Sticky Top Bar -->
     <div class="cbt-topbar">
       <div class="cbt-title-wrap">
         <span class="cbt-exam-name">ASO CBT Mock Test: Odisha Geography</span>
@@ -1383,9 +1748,7 @@
       </div>
     </div>
 
-    <!-- Main CBT Workspace -->
     <div class="cbt-workspace">
-      <!-- Left / Main Question Panel -->
       <div class="question-panel">
         <div class="q-header">
           <span id="questionNumberBadge" class="q-badge">Question 1 of 10</span>
@@ -1412,36 +1775,22 @@
         </div>
       </div>
 
-      <!-- Right Sidebar: Question Palette -->
       <aside class="palette-panel">
         <div class="palette-header">Question Palette</div>
         <div class="palette-body">
           <div id="paletteGrid" class="palette-grid"></div>
-
           <div class="palette-summary">
-            <div class="summary-item">
-              <span id="countAnswered" class="status-dot dot-answered">0</span>
-              <span>Answered</span>
-            </div>
-            <div class="summary-item">
-              <span id="countNotAnswered" class="status-dot dot-not-answered">0</span>
-              <span>Not Answered</span>
-            </div>
-            <div class="summary-item">
-              <span id="countMarked" class="status-dot dot-marked">0</span>
-              <span>Marked</span>
-            </div>
-            <div class="summary-item">
-              <span id="countNotVisited" class="status-dot dot-not-visited">10</span>
-              <span>Not Visited</span>
-            </div>
+            <div class="summary-item"><span id="countAnswered" class="status-dot dot-answered">0</span><span>Answered</span></div>
+            <div class="summary-item"><span id="countNotAnswered" class="status-dot dot-not-answered">0</span><span>Not Answered</span></div>
+            <div class="summary-item"><span id="countMarked" class="status-dot dot-marked">0</span><span>Marked</span></div>
+            <div class="summary-item"><span id="countNotVisited" class="status-dot dot-not-visited">10</span><span>Not Visited</span></div>
           </div>
         </div>
       </aside>
     </div>
   </section>
 
-  <!-- Submit Confirmation Modal -->
+  <!-- Submit Exam Confirmation Modal -->
   <div id="submitModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <div id="modalTitle" class="modal-header">Confirm Final Submission</div>
@@ -1455,12 +1804,16 @@
             <div class="modal-stat-lbl">Answered</div>
           </div>
           <div class="modal-stat-box">
-            <div id="modalUnattempted" class="modal-stat-num" style="color: var(--danger);">10</div>
-            <div class="modal-stat-lbl">Unattempted</div>
+            <div id="modalNotAnswered" class="modal-stat-num" style="color: var(--danger);">0</div>
+            <div class="modal-stat-lbl">Not Answered</div>
           </div>
           <div class="modal-stat-box">
             <div id="modalMarked" class="modal-stat-num" style="color: var(--status-marked);">0</div>
-            <div class="modal-stat-lbl">Marked</div>
+            <div class="modal-stat-lbl">Marked for Review</div>
+          </div>
+          <div class="modal-stat-box">
+            <div id="modalNotVisited" class="modal-stat-num" style="color: var(--slate-500);">0</div>
+            <div class="modal-stat-lbl">Not Visited</div>
           </div>
         </div>
       </div>
@@ -1472,7 +1825,7 @@
   </div>
 
   <!-- =========================================================================
-       SCREEN 4: RESULT & DETAILED SOLUTION SCREEN
+       SCREEN 5: RESULT & DETAILED SOLUTIONS SCREEN
        ========================================================================= -->
   <main id="screenResult" class="result-container hidden">
     <section class="score-hero">
@@ -1494,55 +1847,55 @@
     </section>
 
     <section class="metrics-grid">
-      <div class="metric-card">
-        <div id="metricCorrect" class="metric-val c-green">0</div>
-        <div class="metric-lbl">Correct (+1.00)</div>
-      </div>
-      <div class="metric-card">
-        <div id="metricWrong" class="metric-val c-red">0</div>
-        <div class="metric-lbl">Wrong (-0.25)</div>
-      </div>
-      <div class="metric-card">
-        <div id="metricUnattempted" class="metric-val c-gray">0</div>
-        <div class="metric-lbl">Unattempted (0)</div>
-      </div>
-      <div class="metric-card">
-        <div id="metricAccuracy" class="metric-val">0%</div>
-        <div class="metric-lbl">Accuracy</div>
-      </div>
-      <div class="metric-card">
-        <div id="metricTimeTaken" class="metric-val">00:00</div>
-        <div class="metric-lbl">Time Taken</div>
-      </div>
+      <div class="metric-card"><div id="metricCorrect" class="metric-val c-green">0</div><div class="metric-lbl">Correct (+1.00)</div></div>
+      <div class="metric-card"><div id="metricWrong" class="metric-val c-red">0</div><div class="metric-lbl">Wrong (-0.25)</div></div>
+      <div class="metric-card"><div id="metricUnattempted" class="metric-val c-gray">0</div><div class="metric-lbl">Unattempted (0)</div></div>
+      <div class="metric-card"><div id="metricAccuracy" class="metric-val">0%</div><div class="metric-lbl">Accuracy</div></div>
+      <div class="metric-card"><div id="metricTimeTaken" class="metric-val">00:00</div><div class="metric-lbl">Time Taken</div></div>
     </section>
 
     <h3 class="review-heading">Detailed Question-by-Question Review &amp; Solutions</h3>
     <div id="reviewList"></div>
   </main>
 
-  <script>
-    /* =========================================================================
-       ADMIN SECTION: AUTHORIZED PAID STUDENTS LIST
-       -------------------------------------------------------------------------
-       HOW TO ADD A NEW PAID STUDENT:
-       1. Add a new line inside AUTHORIZED_STUDENTS below in this format:
-          "username": { password: "TheirPassword", name: "Student Full Name" },
-       2. Save index.html and commit/push to GitHub Pages.
-       3. Share the username & password with the student on WhatsApp.
+  <!-- Toast Container -->
+  <div id="toastBanner" class="toast-banner hidden" role="status" aria-live="polite"></div>
 
-       HOW TO REMOVE A STUDENT:
-       Simply delete their line from AUTHORIZED_STUDENTS and save.
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* =========================================================================
+       ADMIN CONFIGURATION
        ========================================================================= */
-    const AUTHORIZED_STUDENTS = {
-      "aso001": { password: "Odisha@2026", name: "Student 01" },
-      "aso002": { password: "Cbt@2026",    name: "Student 02" },
-      "demo":   { password: "demo123",     name: "Demo Aspirant" }
+    const ADMIN_CREDENTIALS = {
+      username: "admin",
+      password: "admin123"
     };
 
+    // Optional: Paste your own Firebase Web Config here to enable live cloud sync on GitHub Pages.
+    // Leave apiKey empty ("") to use Local Mode + "Export for GitHub Pages".
+    const FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    /* DEFAULT_STUDENTS_START */
+    const DEFAULT_STUDENTS = [
+      { id: "aso001", name: "Rahul Das", username: "aso001", password: "pass123", contact: "", status: "Active" },
+      { id: "aso002", name: "Priya Mohanty", username: "aso002", password: "pass456", contact: "", status: "Active" }
+    ];
+    /* DEFAULT_STUDENTS_END */
+
     /* =========================================================================
-       EXAM CONFIGURATION & 10 ODISHA GEOGRAPHY MCQ QUESTIONS
+       EXAM CONFIGURATION & 10 ODISHA GEOGRAPHY MCQs
        ========================================================================= */
-    const EXAM_DURATION_SECONDS = 10 * 60; // 10 Minutes
+    const EXAM_DURATION_SECONDS = 10 * 60;
     const MARKS_CORRECT = 1.0;
     const MARKS_WRONG = 0.25;
 
@@ -1550,135 +1903,93 @@
       {
         id: 1,
         question: "Which is the highest mountain peak in Odisha?",
-        options: {
-          A: "Mahendragiri",
-          B: "Deomali",
-          C: "Malayagiri",
-          D: "Meghasani"
-        },
+        options: { A: "Mahendragiri", B: "Deomali", C: "Malayagiri", D: "Meghasani" },
         correct: "B",
         explanation: "Deomali (1,672 m) is the highest mountain peak in Odisha, located in Koraput district in the Eastern Ghats."
       },
       {
         id: 2,
         question: "Which major river of Odisha does NOT form a delta at its mouth?",
-        options: {
-          A: "Mahanadi",
-          B: "Brahmani",
-          C: "Baitarani",
-          D: "Rushikulya"
-        },
+        options: { A: "Mahanadi", B: "Brahmani", C: "Baitarani", D: "Rushikulya" },
         correct: "D",
         explanation: "The Rushikulya River originates in the Daringbadi hills of Kandhamal district and enters the Bay of Bengal directly without forming a delta."
       },
       {
         id: 3,
         question: "Chilika Lake, Asia's largest brackish water lagoon, spans which three districts of Odisha?",
-        options: {
-          A: "Puri, Khordha, and Ganjam",
-          B: "Puri, Cuttack, and Jagatsinghpur",
-          C: "Khordha, Nayagarh, and Ganjam",
-          D: "Puri, Balasore, and Bhadrak"
-        },
+        options: { A: "Puri, Khordha, and Ganjam", B: "Puri, Cuttack, and Jagatsinghpur", C: "Khordha, Nayagarh, and Ganjam", D: "Puri, Balasore, and Bhadrak" },
         correct: "A",
         explanation: "Chilika Lake is spread across three coastal districts of Odisha: Puri, Khordha, and Ganjam."
       },
       {
         id: 4,
         question: "From which hills does the Baitarani River originate?",
-        options: {
-          A: "Amarkantak Hills",
-          B: "Gonasika (Guptaganga) Hills",
-          C: "Similipal Hills",
-          D: "Lanjigarh Hills"
-        },
+        options: { A: "Amarkantak Hills", B: "Gonasika (Guptaganga) Hills", C: "Similipal Hills", D: "Lanjigarh Hills" },
         correct: "B",
         explanation: "The Baitarani River originates from the Gonasika (Guptaganga) Hills in Keonjhar district of Odisha."
       },
       {
         id: 5,
         question: "Which is the largest district of Odisha by geographical area?",
-        options: {
-          A: "Sundargarh",
-          B: "Koraput",
-          C: "Mayurbhanj",
-          D: "Kandhamal"
-        },
+        options: { A: "Sundargarh", B: "Koraput", C: "Mayurbhanj", D: "Kandhamal" },
         correct: "C",
         explanation: "Mayurbhanj is the largest district of Odisha by geographical area, covering 10,418 sq km."
       },
       {
         id: 6,
         question: "Odisha shares its land boundary with how many Indian states?",
-        options: {
-          A: "3",
-          B: "4",
-          C: "5",
-          D: "6"
-        },
+        options: { A: "3", B: "4", C: "5", D: "6" },
         correct: "B",
         explanation: "Odisha shares its land boundary with 4 Indian states: West Bengal (north-east), Jharkhand (north), Chhattisgarh (west), and Andhra Pradesh (south)."
       },
       {
         id: 7,
         question: "Bhitarkanika National Park, famous for its mangroves and saltwater crocodiles, is situated in which district of Odisha?",
-        options: {
-          A: "Jagatsinghpur",
-          B: "Bhadrak",
-          C: "Kendrapara",
-          D: "Puri"
-        },
+        options: { A: "Jagatsinghpur", B: "Bhadrak", C: "Kendrapara", D: "Puri" },
         correct: "C",
         explanation: "Bhitarkanika National Park is located in Kendrapara district, inundated by the Brahmani, Baitarani, Dhamra, and Pathsala rivers."
       },
       {
         id: 8,
         question: "Which of the following is a right-bank tributary of the Mahanadi River?",
-        options: {
-          A: "Ib",
-          B: "Hasdeo",
-          C: "Mand",
-          D: "Tel"
-        },
+        options: { A: "Ib", B: "Hasdeo", C: "Mand", D: "Tel" },
         correct: "D",
         explanation: "Tel, Ong, and Jonk are right-bank tributaries of the Mahanadi, whereas Ib, Hasdeo, Mand, and Seonath are left-bank tributaries."
       },
       {
         id: 9,
         question: "Which hill station in Kandhamal district is popularly known as the \"Kashmir of Odisha\"?",
-        options: {
-          A: "Mahendragiri",
-          B: "Daringbadi",
-          C: "Chandragiri",
-          D: "Deomali"
-        },
+        options: { A: "Mahendragiri", B: "Daringbadi", C: "Chandragiri", D: "Deomali" },
         correct: "B",
         explanation: "Daringbadi, situated in Kandhamal district, is popularly known as the 'Kashmir of Odisha' due to its cool climate, pine forests, and winter frost."
       },
       {
         id: 10,
         question: "Through which district does the Mahanadi River enter Odisha?",
-        options: {
-          A: "Sambalpur",
-          B: "Jharsuguda",
-          C: "Bargarh",
-          D: "Nuapada"
-        },
+        options: { A: "Sambalpur", B: "Jharsuguda", C: "Bargarh", D: "Nuapada" },
         correct: "B",
         explanation: "The Mahanadi River enters Odisha through Jharsuguda district before flowing into the Hirakud Reservoir."
       }
     ];
 
     /* =========================================================================
-       APPLICATION STATE
+       STORAGE & STATE (FIRESTORE CLOUD SYNC + LOCAL FALLBACK)
        ========================================================================= */
-    let currentUser = null; // { username, name }
+    let db = null;
+    let authUser = null;
+    let isCloudSync = false;
+    const appId = typeof __app_id !== "undefined" ? __app_id : "aso-cbt-odisha";
+
+    let students = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+    const revealedPasswords = new Set();
+    let deleteTargetId = null;
+
+    // Exam State
+    let currentStudent = null;
     let currentIndex = 0;
     let remainingSeconds = EXAM_DURATION_SECONDS;
     let timerInterval = null;
     let testSubmitted = false;
-
-    // Track per-question state: { selected: null | 'A'|'B'|'C'|'D', visited: bool, marked: bool }
     let questionStates = [];
 
     /* =========================================================================
@@ -1686,25 +1997,66 @@
        ========================================================================= */
     const portalHeader = document.getElementById("portalHeader");
     const screenLogin = document.getElementById("screenLogin");
+    const screenAdmin = document.getElementById("screenAdmin");
     const screenInstructions = document.getElementById("screenInstructions");
     const screenExam = document.getElementById("screenExam");
     const screenResult = document.getElementById("screenResult");
+    const toastBanner = document.getElementById("toastBanner");
 
-    // Login elements
-    const loginForm = document.getElementById("loginForm");
-    const usernameInput = document.getElementById("usernameInput");
-    const passwordInput = document.getElementById("passwordInput");
-    const loginError = document.getElementById("loginError");
-    const fillDemoBtn = document.getElementById("fillDemoBtn");
+    // Login DOM
+    const tabStudentBtn = document.getElementById("tabStudentBtn");
+    const tabAdminBtn = document.getElementById("tabAdminBtn");
+    const panelStudentLogin = document.getElementById("panelStudentLogin");
+    const panelAdminLogin = document.getElementById("panelAdminLogin");
+    const studentLoginForm = document.getElementById("studentLoginForm");
+    const studentUsernameInput = document.getElementById("studentUsernameInput");
+    const studentPasswordInput = document.getElementById("studentPasswordInput");
+    const studentLoginError = document.getElementById("studentLoginError");
+    const adminLoginForm = document.getElementById("adminLoginForm");
+    const adminUsernameInput = document.getElementById("adminUsernameInput");
+    const adminPasswordInput = document.getElementById("adminPasswordInput");
+    const adminLoginError = document.getElementById("adminLoginError");
 
-    // Instructions elements
+    // Admin DOM
+    const storageBadge = document.getElementById("storageBadge");
+    const storageBadgeText = document.getElementById("storageBadgeText");
+    const adminLogoutBtn = document.getElementById("adminLogoutBtn");
+    const statTotalStudents = document.getElementById("statTotalStudents");
+    const statActiveStudents = document.getElementById("statActiveStudents");
+    const statInactiveStudents = document.getElementById("statInactiveStudents");
+    const studentSearchInput = document.getElementById("studentSearchInput");
+    const openAddStudentBtn = document.getElementById("openAddStudentBtn");
+    const exportGithubBtn = document.getElementById("exportGithubBtn");
+    const studentsTableBody = document.getElementById("studentsTableBody");
+
+    // Student Add/Edit Modal DOM
+    const studentFormModal = document.getElementById("studentFormModal");
+    const studentModalTitle = document.getElementById("studentModalTitle");
+    const studentForm = document.getElementById("studentForm");
+    const studentFormError = document.getElementById("studentFormError");
+    const editStudentId = document.getElementById("editStudentId");
+    const fFullName = document.getElementById("fFullName");
+    const fUsername = document.getElementById("fUsername");
+    const fPassword = document.getElementById("fPassword");
+    const fContact = document.getElementById("fContact");
+    const fStatus = document.getElementById("fStatus");
+    const genPwdBtn = document.getElementById("genPwdBtn");
+    const cancelStudentFormBtn = document.getElementById("cancelStudentFormBtn");
+
+    // Delete Modal DOM
+    const deleteStudentModal = document.getElementById("deleteStudentModal");
+    const deleteTargetName = document.getElementById("deleteTargetName");
+    const cancelDeleteBtn = document.getElementById("cancelDeleteBtn");
+    const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
+
+    // Instructions DOM
     const instStudentName = document.getElementById("instStudentName");
     const instStudentId = document.getElementById("instStudentId");
     const instLogoutBtn = document.getElementById("instLogoutBtn");
     const agreeCheckbox = document.getElementById("agreeCheckbox");
     const startTestBtn = document.getElementById("startTestBtn");
 
-    // Exam elements
+    // Exam DOM
     const examStudentInfo = document.getElementById("examStudentInfo");
     const timerDisplay = document.getElementById("timerDisplay");
     const timerText = document.getElementById("timerText");
@@ -1722,15 +2074,16 @@
     const countMarked = document.getElementById("countMarked");
     const countNotVisited = document.getElementById("countNotVisited");
 
-    // Modal elements
+    // Submit Modal DOM
     const submitModal = document.getElementById("submitModal");
     const modalAnswered = document.getElementById("modalAnswered");
-    const modalUnattempted = document.getElementById("modalUnattempted");
+    const modalNotAnswered = document.getElementById("modalNotAnswered");
     const modalMarked = document.getElementById("modalMarked");
+    const modalNotVisited = document.getElementById("modalNotVisited");
     const cancelSubmitBtn = document.getElementById("cancelSubmitBtn");
     const confirmSubmitBtn = document.getElementById("confirmSubmitBtn");
 
-    // Result elements
+    // Result DOM
     const resultStudentLabel = document.getElementById("resultStudentLabel");
     const finalScoreText = document.getElementById("finalScoreText");
     const accuracyText = document.getElementById("accuracyText");
@@ -1744,31 +2097,490 @@
     const resultLogoutBtn = document.getElementById("resultLogoutBtn");
 
     /* =========================================================================
-       HELPER FUNCTIONS
+       UTILITIES
        ========================================================================= */
-    function showScreen(screenName) {
+    let toastTimeout = null;
+    function showToast(msg) {
+      toastBanner.textContent = msg;
+      toastBanner.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toastBanner.classList.add("hidden"), 3000);
+    }
+
+    function showScreen(name) {
       screenLogin.classList.add("hidden");
+      screenAdmin.classList.add("hidden");
       screenInstructions.classList.add("hidden");
       screenExam.classList.add("hidden");
       screenResult.classList.add("hidden");
 
-      if (screenName === "exam") {
+      if (name === "exam" || name === "admin") {
         portalHeader.classList.add("hidden");
-        screenExam.classList.remove("hidden");
       } else {
         portalHeader.classList.remove("hidden");
-        if (screenName === "login") screenLogin.classList.remove("hidden");
-        if (screenName === "instructions") screenInstructions.classList.remove("hidden");
-        if (screenName === "result") screenResult.classList.remove("hidden");
       }
+
+      if (name === "login") screenLogin.classList.remove("hidden");
+      if (name === "admin") {
+        screenAdmin.classList.remove("hidden");
+        renderAdminDashboard();
+      }
+      if (name === "instructions") screenInstructions.classList.remove("hidden");
+      if (name === "exam") screenExam.classList.remove("hidden");
+      if (name === "result") screenResult.classList.remove("hidden");
+
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function formatTime(totalSeconds) {
-      const mins = Math.floor(totalSeconds / 60);
-      const secs = totalSeconds % 60;
-      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Copied invite message to clipboard!");
+      } catch (err) {
+        showToast("Could not copy automatically. Please copy manually.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function generateStrongPassword() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#";
+      let pwd = "";
+      for (let i = 0; i < 8; i++) {
+        pwd += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return pwd;
+    }
+
+    /* =========================================================================
+       FIREBASE CLOUD SYNC INITIALIZATION (STRICT RULES 1, 2, 3)
+       ========================================================================= */
+    async function initStorage() {
+      let activeConfig = null;
+      if (typeof __firebase_config !== "undefined" && __firebase_config) {
+        try {
+          activeConfig = JSON.parse(__firebase_config);
+        } catch (e) {
+          activeConfig = null;
+        }
+      } else if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey) {
+        activeConfig = FIREBASE_CONFIG;
+      }
+
+      if (!activeConfig) {
+        updateStorageBadge(false);
+        renderAdminDashboard();
+        return;
+      }
+
+      try {
+        const app = initializeApp(activeConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Authenticate FIRST before any Firestore query
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          authUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          authUser = cred.user;
+        }
+
+        if (!authUser) {
+          updateStorageBadge(false);
+          return;
+        }
+
+        // RULE 1 & RULE 2: Strict public path, simple collection query
+        const studentsCol = collection(db, "artifacts", appId, "public", "data", "students");
+        onSnapshot(
+          studentsCol,
+          async (snapshot) => {
+            isCloudSync = true;
+            updateStorageBadge(true);
+
+            if (snapshot.empty) {
+              // Seed default starter students on first run
+              for (const st of DEFAULT_STUDENTS) {
+                await setDoc(doc(db, "artifacts", appId, "public", "data", "students", st.id), st);
+              }
+              return;
+            }
+
+            const fetched = [];
+            snapshot.forEach((d) => fetched.push({ id: d.id, ...d.data() }));
+            fetched.sort((a, b) => (a.username || "").localeCompare(b.username || ""));
+            students = fetched;
+            renderAdminDashboard();
+          },
+          (error) => {
+            console.error("Firestore sync error:", error);
+            isCloudSync = false;
+            updateStorageBadge(false);
+          }
+        );
+      } catch (err) {
+        console.error("Firebase init failed, using Local Mode:", err);
+        isCloudSync = false;
+        updateStorageBadge(false);
+      }
+    }
+
+    function updateStorageBadge(cloud) {
+      if (cloud) {
+        storageBadge.className = "sync-badge cloud";
+        storageBadgeText.textContent = "Cloud Sync Active";
+      } else {
+        storageBadge.className = "sync-badge local";
+        storageBadgeText.textContent = "Local Mode";
+      }
+    }
+
+    async function saveStudentRecord(record) {
+      if (isCloudSync && db && authUser) {
+        await setDoc(doc(db, "artifacts", appId, "public", "data", "students", record.id), record);
+      } else {
+        const idx = students.findIndex((s) => s.id === record.id);
+        if (idx >= 0) students[idx] = record;
+        else students.push(record);
+        renderAdminDashboard();
+      }
+    }
+
+    async function deleteStudentRecord(id) {
+      if (isCloudSync && db && authUser) {
+        await deleteDoc(doc(db, "artifacts", appId, "public", "data", "students", id));
+      } else {
+        students = students.filter((s) => s.id !== id);
+        renderAdminDashboard();
+      }
+    }
+
+    /* =========================================================================
+       LOGIN TABS & AUTHENTICATION
+       ========================================================================= */
+    tabStudentBtn.addEventListener("click", () => {
+      tabStudentBtn.classList.add("active");
+      tabAdminBtn.classList.remove("active");
+      panelStudentLogin.classList.remove("hidden");
+      panelAdminLogin.classList.add("hidden");
+      studentLoginError.classList.add("hidden");
+    });
+
+    tabAdminBtn.addEventListener("click", () => {
+      tabAdminBtn.classList.add("active");
+      tabStudentBtn.classList.remove("active");
+      panelAdminLogin.classList.remove("hidden");
+      panelStudentLogin.classList.add("hidden");
+      adminLoginError.classList.add("hidden");
+    });
+
+    document.querySelectorAll(".eye-toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.target);
+        if (input.type === "password") {
+          input.type = "text";
+          btn.textContent = "Hide";
+        } else {
+          input.type = "password";
+          btn.textContent = "Show";
+        }
+      });
+    });
+
+    studentLoginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const uname = studentUsernameInput.value.trim();
+      const pwd = studentPasswordInput.value;
+
+      const found = students.find((s) => s.username.toLowerCase() === uname.toLowerCase() && s.password === pwd);
+      if (!found) {
+        studentLoginError.textContent = "Invalid Username or Password. Please check your credentials or contact support.";
+        studentLoginError.classList.remove("hidden");
+        return;
+      }
+
+      if (found.status !== "Active") {
+        studentLoginError.textContent = "Your account is currently Inactive / Suspended. Please contact the administrator.";
+        studentLoginError.classList.remove("hidden");
+        return;
+      }
+
+      studentLoginError.classList.add("hidden");
+      currentStudent = found;
+      instStudentName.textContent = found.name;
+      instStudentId.textContent = found.username;
+      agreeCheckbox.checked = false;
+      startTestBtn.disabled = true;
+      showScreen("instructions");
+    });
+
+    adminLoginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const uname = adminUsernameInput.value.trim();
+      const pwd = adminPasswordInput.value;
+
+      if (uname !== ADMIN_CREDENTIALS.username || pwd !== ADMIN_CREDENTIALS.password) {
+        adminLoginError.textContent = "Invalid Admin Username or Password.";
+        adminLoginError.classList.remove("hidden");
+        return;
+      }
+
+      adminLoginError.classList.add("hidden");
+      showScreen("admin");
+    });
+
+    function handleLogout() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      currentStudent = null;
+      studentUsernameInput.value = "";
+      studentPasswordInput.value = "";
+      adminUsernameInput.value = "";
+      adminPasswordInput.value = "";
+      studentLoginError.classList.add("hidden");
+      adminLoginError.classList.add("hidden");
+      showScreen("login");
+    }
+
+    adminLogoutBtn.addEventListener("click", handleLogout);
+    instLogoutBtn.addEventListener("click", handleLogout);
+    resultLogoutBtn.addEventListener("click", handleLogout);
+
+    /* =========================================================================
+       ADMIN DASHBOARD LOGIC
+       ========================================================================= */
+    function renderAdminDashboard() {
+      const query = (studentSearchInput.value || "").trim().toLowerCase();
+      const total = students.length;
+      const active = students.filter((s) => s.status === "Active").length;
+      const inactive = total - active;
+
+      statTotalStudents.textContent = total;
+      statActiveStudents.textContent = active;
+      statInactiveStudents.textContent = inactive;
+
+      const filtered = students.filter(
+        (s) =>
+          s.name.toLowerCase().includes(query) ||
+          s.username.toLowerCase().includes(query) ||
+          (s.contact || "").toLowerCase().includes(query)
+      );
+
+      studentsTableBody.innerHTML = "";
+      if (filtered.length === 0) {
+        studentsTableBody.innerHTML = `
+          <tr>
+            <td colspan="5" style="text-align: center; padding: 28px; color: var(--slate-500);">
+              No students found. Click <strong>"+ Add New Student"</strong> to create one.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      filtered.forEach((st) => {
+        const isShown = revealedPasswords.has(st.id);
+        const maskedPwd = isShown ? st.password : "•".repeat(Math.max(6, st.password.length));
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>
+            <div class="student-name-cell">${escapeHtml(st.name)}</div>
+            ${st.contact ? `<div class="student-contact-sub">${escapeHtml(st.contact)}</div>` : ""}
+          </td>
+          <td><code>${escapeHtml(st.username)}</code></td>
+          <td>
+            <div class="pwd-cell">
+              <span>${escapeHtml(maskedPwd)}</span>
+              <button type="button" class="pwd-eye-btn" data-action="toggle-pwd" data-id="${st.id}">
+                ${isShown ? "Hide" : "Show"}
+              </button>
+            </div>
+          </td>
+          <td>
+            <span class="status-pill ${st.status === "Active" ? "active" : "inactive"}">
+              ${st.status}
+            </span>
+          </td>
+          <td>
+            <div class="action-btns">
+              <button type="button" class="btn-tbl copy" data-action="copy" data-id="${st.id}">Copy Invite</button>
+              <button type="button" class="btn-tbl" data-action="edit" data-id="${st.id}">Edit</button>
+              <button type="button" class="btn-tbl" data-action="toggle-status" data-id="${st.id}">
+                ${st.status === "Active" ? "Block" : "Activate"}
+              </button>
+              <button type="button" class="btn-tbl delete" data-action="delete" data-id="${st.id}">Delete</button>
+            </div>
+          </td>
+        `;
+        studentsTableBody.appendChild(tr);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    studentSearchInput.addEventListener("input", renderAdminDashboard);
+
+    studentsTableBody.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+      const st = students.find((s) => s.id === id);
+      if (!st) return;
+
+      if (action === "toggle-pwd") {
+        if (revealedPasswords.has(id)) revealedPasswords.delete(id);
+        else revealedPasswords.add(id);
+        renderAdminDashboard();
+      } else if (action === "copy") {
+        const url = window.location.href.split("#")[0];
+        const msg = `Hello ${st.name},\nYour ASO CBT Practice Test (Odisha Geography) login is ready!\n\nTest Link: ${url}\nUsername: ${st.username}\nPassword: ${st.password}\n\nAll the best!`;
+        copyTextFallback(msg);
+      } else if (action === "edit") {
+        openStudentModal(st);
+      } else if (action === "toggle-status") {
+        const updated = { ...st, status: st.status === "Active" ? "Inactive" : "Active" };
+        await saveStudentRecord(updated);
+        showToast(`${st.name} is now ${updated.status}.`);
+      } else if (action === "delete") {
+        deleteTargetId = st.id;
+        deleteTargetName.textContent = `${st.name} (${st.username})`;
+        deleteStudentModal.classList.remove("hidden");
+      }
+    });
+
+    // Add / Edit Student Modal
+    function openStudentModal(student = null) {
+      studentFormError.classList.add("hidden");
+      if (student) {
+        studentModalTitle.textContent = "Edit Student Details";
+        editStudentId.value = student.id;
+        fFullName.value = student.name;
+        fUsername.value = student.username;
+        fPassword.value = student.password;
+        fContact.value = student.contact || "";
+        fStatus.value = student.status;
+      } else {
+        studentModalTitle.textContent = "Add New Student";
+        editStudentId.value = "";
+        fFullName.value = "";
+        fUsername.value = "";
+        fPassword.value = "";
+        fContact.value = "";
+        fStatus.value = "Active";
+      }
+      studentFormModal.classList.remove("hidden");
+      fFullName.focus();
+    }
+
+    openAddStudentBtn.addEventListener("click", () => openStudentModal(null));
+    cancelStudentFormBtn.addEventListener("click", () => studentFormModal.classList.add("hidden"));
+    genPwdBtn.addEventListener("click", () => {
+      fPassword.value = generateStrongPassword();
+    });
+
+    studentForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = editStudentId.value;
+      const name = fFullName.value.trim();
+      const username = fUsername.value.trim();
+      const password = fPassword.value.trim();
+      const contact = fContact.value.trim();
+      const status = fStatus.value;
+
+      if (!name || !username || !password) {
+        studentFormError.textContent = "Full Name, Username, and Password are required.";
+        studentFormError.classList.remove("hidden");
+        return;
+      }
+
+      const duplicate = students.find(
+        (s) => s.username.toLowerCase() === username.toLowerCase() && s.id !== id
+      );
+      if (duplicate) {
+        studentFormError.textContent = `Username "${username}" is already assigned to another student.`;
+        studentFormError.classList.remove("hidden");
+        return;
+      }
+
+      const record = {
+        id: id || `stu_${Date.now()}`,
+        name,
+        username,
+        password,
+        contact,
+        status
+      };
+
+      await saveStudentRecord(record);
+      studentFormModal.classList.add("hidden");
+      showToast(id ? "Student updated successfully!" : "New student added successfully!");
+    });
+
+    // Delete Confirmation
+    cancelDeleteBtn.addEventListener("click", () => {
+      deleteTargetId = null;
+      deleteStudentModal.classList.add("hidden");
+    });
+
+    confirmDeleteBtn.addEventListener("click", async () => {
+      if (deleteTargetId) {
+        await deleteStudentRecord(deleteTargetId);
+        showToast("Student deleted.");
+      }
+      deleteTargetId = null;
+      deleteStudentModal.classList.add("hidden");
+    });
+
+    // Export / Publish for GitHub Pages
+    exportGithubBtn.addEventListener("click", () => {
+      const currentHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const serialized = JSON.stringify(students, null, 2);
+      const markerRegex = /\/\* DEFAULT_STUDENTS_START \*\/[\s\S]*?\/\* DEFAULT_STUDENTS_END \*\//;
+      const replacement = `/* DEFAULT_STUDENTS_START */\n    const DEFAULT_STUDENTS = ${serialized};\n    /* DEFAULT_STUDENTS_END */`;
+
+      if (!markerRegex.test(currentHtml)) {
+        showToast("Export marker not found.");
+        return;
+      }
+
+      const updatedHtml = currentHtml.replace(markerRegex, replacement);
+      const blob = new Blob([updatedHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded updated index.html for GitHub Pages!");
+    });
+
+    /* =========================================================================
+       STUDENT INSTRUCTIONS & CBT EXAM LOGIC
+       ========================================================================= */
+    agreeCheckbox.addEventListener("change", () => {
+      startTestBtn.disabled = !agreeCheckbox.checked;
+    });
 
     function resetExamState() {
       clearInterval(timerInterval);
@@ -1785,73 +2597,14 @@
       }));
     }
 
-    function handleLogout() {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      currentUser = null;
-      usernameInput.value = "";
-      passwordInput.value = "";
-      loginError.classList.add("hidden");
-      agreeCheckbox.checked = false;
-      startTestBtn.disabled = true;
-      showScreen("login");
-    }
-
-    /* =========================================================================
-       SCREEN 1: LOGIN LOGIC
-       ========================================================================= */
-    if (fillDemoBtn) {
-      fillDemoBtn.addEventListener("click", () => {
-        usernameInput.value = "demo";
-        passwordInput.value = "demo123";
-        loginError.classList.add("hidden");
-      });
-    }
-
-    loginForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const uname = usernameInput.value.trim();
-      const pwd = passwordInput.value;
-
-      const record = AUTHORIZED_STUDENTS[uname];
-      if (!record || record.password !== pwd) {
-        loginError.textContent = "Invalid Username or Password. Please check your credentials or contact support.";
-        loginError.classList.remove("hidden");
-        return;
-      }
-
-      loginError.classList.add("hidden");
-      currentUser = { username: uname, name: record.name };
-
-      // Populate Instructions Screen
-      instStudentName.textContent = currentUser.name;
-      instStudentId.textContent = currentUser.username;
-      agreeCheckbox.checked = false;
-      startTestBtn.disabled = true;
-
-      showScreen("instructions");
-    });
-
-    /* =========================================================================
-       SCREEN 2: INSTRUCTIONS LOGIC
-       ========================================================================= */
-    agreeCheckbox.addEventListener("change", () => {
-      startTestBtn.disabled = !agreeCheckbox.checked;
-    });
-
-    instLogoutBtn.addEventListener("click", handleLogout);
-
     startTestBtn.addEventListener("click", () => {
       resetExamState();
-      examStudentInfo.textContent = `Candidate: ${currentUser.name} (${currentUser.username})`;
+      examStudentInfo.textContent = `Candidate: ${currentStudent.name} (${currentStudent.username})`;
       showScreen("exam");
       loadQuestion(0);
       startTimer();
     });
 
-    /* =========================================================================
-       SCREEN 3: CBT EXAM LOGIC
-       ========================================================================= */
     function startTimer() {
       timerText.textContent = formatTime(remainingSeconds);
       timerInterval = setInterval(() => {
@@ -1887,7 +2640,6 @@
       questionNumberBadge.textContent = `Question ${currentIndex + 1} of ${QUESTIONS.length}`;
       questionText.textContent = q.question;
 
-      // Render 4 clickable option cards
       optionsContainer.innerHTML = "";
       ["A", "B", "C", "D"].forEach((key) => {
         const btn = document.createElement("button");
@@ -1904,19 +2656,14 @@
         optionsContainer.appendChild(btn);
       });
 
-      // Update navigation buttons
       prevBtn.disabled = currentIndex === 0;
       saveNextBtn.textContent = currentIndex === QUESTIONS.length - 1 ? "Save" : "Save & Next";
-
       renderPalette();
     }
 
     function renderPalette() {
       paletteGrid.innerHTML = "";
-      let answered = 0;
-      let notAnswered = 0;
-      let marked = 0;
-      let notVisited = 0;
+      let answered = 0, notAnswered = 0, marked = 0, notVisited = 0;
 
       questionStates.forEach((st, idx) => {
         const cls = getStatusClass(st);
@@ -1952,61 +2699,47 @@
 
     markReviewBtn.addEventListener("click", () => {
       questionStates[currentIndex].marked = true;
-      if (currentIndex < QUESTIONS.length - 1) {
-        loadQuestion(currentIndex + 1);
-      } else {
-        renderPalette();
-      }
+      if (currentIndex < QUESTIONS.length - 1) loadQuestion(currentIndex + 1);
+      else renderPalette();
     });
 
     saveNextBtn.addEventListener("click", () => {
-      // Saving clears the "marked for review" flag if an answer is selected
       if (questionStates[currentIndex].selected) {
         questionStates[currentIndex].marked = false;
       }
-      if (currentIndex < QUESTIONS.length - 1) {
-        loadQuestion(currentIndex + 1);
-      } else {
-        renderPalette();
-      }
+      if (currentIndex < QUESTIONS.length - 1) loadQuestion(currentIndex + 1);
+      else renderPalette();
     });
 
-    // Submit Confirmation Modal
     openSubmitModalBtn.addEventListener("click", () => {
-      let ansCount = 0;
-      let markCount = 0;
+      let ans = 0, notAns = 0, mark = 0, notVis = 0;
       questionStates.forEach((st) => {
-        if (st.selected) ansCount++;
-        if (st.marked) markCount++;
+        const cls = getStatusClass(st);
+        if (cls === "st-answered") ans++;
+        else if (cls === "st-not-answered") notAns++;
+        else if (cls === "st-marked" || cls === "st-marked-answered") mark++;
+        else notVis++;
       });
-      modalAnswered.textContent = ansCount;
-      modalUnattempted.textContent = QUESTIONS.length - ansCount;
-      modalMarked.textContent = markCount;
+      modalAnswered.textContent = ans;
+      modalNotAnswered.textContent = notAns;
+      modalMarked.textContent = mark;
+      modalNotVisited.textContent = notVis;
       submitModal.classList.remove("hidden");
     });
 
-    cancelSubmitBtn.addEventListener("click", () => {
-      submitModal.classList.add("hidden");
-    });
-
+    cancelSubmitBtn.addEventListener("click", () => submitModal.classList.add("hidden"));
     confirmSubmitBtn.addEventListener("click", () => {
       submitModal.classList.add("hidden");
       submitExam();
     });
 
-    /* =========================================================================
-       SCREEN 4: SCORING & DETAILED SOLUTION REVIEW
-       ========================================================================= */
     function submitExam() {
       if (testSubmitted) return;
       testSubmitted = true;
       clearInterval(timerInterval);
 
       const timeTakenSeconds = EXAM_DURATION_SECONDS - remainingSeconds;
-      let correct = 0;
-      let wrong = 0;
-      let unattempted = 0;
-
+      let correct = 0, wrong = 0, unattempted = 0;
       reviewList.innerHTML = "";
 
       QUESTIONS.forEach((q, idx) => {
@@ -2026,9 +2759,7 @@
           marksText = "-0.25 Mark";
         }
 
-        const studentAnsDisplay = chosen
-          ? `${chosen}) ${q.options[chosen]}`
-          : "Not Attempted";
+        const studentAnsDisplay = chosen ? `${chosen}) ${q.options[chosen]}` : "Not Attempted";
         const correctAnsDisplay = `${q.correct}) ${q.options[q.correct]}`;
 
         const card = document.createElement("article");
@@ -2056,7 +2787,7 @@
       const attempted = correct + wrong;
       const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : "0.0";
 
-      resultStudentLabel.textContent = `${currentUser.name} (ID: ${currentUser.username})`;
+      resultStudentLabel.textContent = `${currentStudent.name} (ID: ${currentStudent.username})`;
       finalScoreText.textContent = exactScore.toFixed(2);
       accuracyText.textContent = `Accuracy: ${accuracy}%  |  Attempted: ${attempted} / ${QUESTIONS.length}`;
 
@@ -2069,11 +2800,10 @@
       showScreen("result");
     }
 
-    printScoreBtn.addEventListener("click", () => {
-      window.print();
-    });
+    printScoreBtn.addEventListener("click", () => window.print());
 
-    resultLogoutBtn.addEventListener("click", handleLogout);
+    // Start storage initialization on load
+    initStorage();
   </script>
 </body>
 </html>
